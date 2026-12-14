@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي الأشعة والجداء السلمي في الفراغ — النموذج الثاني | أ. محمد الشماع</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for crisp, fast mathematical typesetting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        pearl: '#f8fafc',
+                        calmBlue: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        emeraldSoft: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 50%, #ecfdf5 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Ensure KaTeX math renders cleanly LTR inside RTL Arabic text */
+        .katex {
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: isolate;
+            font-size: 1.12em;
+            padding: 0 3px;
+            color: #0f172a;
+        }
+
+        .option-btn .katex {
+            color: inherit;
+        }
+
+        /* Subtle animations */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseGentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .streak-badge {
+            animation: pulseGentle 2s infinite;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print styles for certificate/result card */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-result, #printable-result * {
+                visibility: visible;
+            }
+            #printable-result {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 2px solid #0284c7 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-calmBlue-200 selection:text-calmBlue-900">
+
+    <!-- Top Header -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-calmBlue-600 to-emeraldSoft-600 text-white flex items-center justify-center shadow-md shadow-calmBlue-500/20">
+                    <i class="fa-solid fa-cube text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-slate-800 leading-tight">
+                        الأشعة والجداء السلمي في الفراغ — النموذج الثاني
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                        الصف الثالث الثانوي العلمي • إعداد الأستاذ: <span class="text-calmBlue-700 font-bold">محمد الشماع</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Sound Toggle -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" title="تفعيل/كتم الصوت"
+                    class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+                <!-- Home Button (visible during quiz/results) -->
+                <button id="home-btn" onclick="confirmReturnHome()" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="hidden sm:inline">الرئيسية</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ================= 1. START SCREEN ================= -->
+        <section id="start-screen" class="animate-fade-up space-y-6">
+            
+            <!-- Hero Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100 relative overflow-hidden">
+                <div class="absolute -left-16 -top-16 w-48 h-48 bg-calmBlue-50 rounded-full opacity-70 pointer-events-none"></div>
+                <div class="absolute -right-12 -bottom-12 w-40 h-40 bg-emeraldSoft-50 rounded-full opacity-70 pointer-events-none"></div>
+                
+                <div class="relative z-10 text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-calmBlue-50 text-calmBlue-700 text-xs sm:text-sm font-bold border border-calmBlue-100">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        الجمهورية العربية السورية • المنهاج الحديث (50 سؤالاً)
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+                        بنك الأسئلة التدريبي التفاعلي في الأشعة
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        اختبر معلوماتك في وحدتي <strong>الأشعة في الفراغ</strong> و<strong>الجداء السلمي في الفراغ</strong> وفق النموذج الترشيحي الوزاري، مع تلميحات حلّ فورية وتحليل دقيق لأدائك.
+                    </p>
+                </div>
+
+                <!-- Student Full Name (required) -->
+                <div class="relative z-10 max-w-md mx-auto mt-6">
+                    <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        <i class="fa-solid fa-user-pen text-calmBlue-600 ml-1"></i>
+                        الاسم الثلاثي للطالب <span class="text-rose-600">*</span> (مطلوب لبدء الاختبار):
+                    </label>
+                    <input type="text" id="student-name" placeholder="مثال: أحمد محمد علي" autocomplete="name"
+                        oninput="validateNameField(false)"
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-calmBlue-500 focus:bg-white focus:ring-4 focus:ring-calmBlue-500/10 outline-none transition-all text-slate-800 font-medium">
+                    <p id="name-error" class="hidden text-xs font-bold text-rose-600 mt-1.5">
+                        <i class="fa-solid fa-circle-exclamation ml-1"></i>
+                        الرجاء كتابة الاسم الثلاثي كاملًا (الاسم + اسم الأب + الكنية) قبل بدء الاختبار.
+                    </p>
+                    <p class="text-xs text-slate-400 mt-1.5">
+                        <i class="fa-solid fa-paper-plane ml-1"></i>
+                        ستُرسَل نتيجتك وإجاباتك إلى الأستاذ عند الضغط على «إنهاء الاختبار».
+                    </p>
+                </div>
+
+                <!-- Section Selection -->
+                <div class="relative z-10 mt-8">
+                    <h3 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-calmBlue-600"></i>
+                        1. اختر نطاق الأسئلة التدريبية:
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button type="button" onclick="selectScope('all')" id="scope-all"
+                            class="scope-card text-right p-4 rounded-2xl border-2 border-calmBlue-600 bg-calmBlue-50/60 transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-extrabold text-calmBlue-900">الاختبار الشامل</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-calmBlue-600 text-white text-xs font-bold">50 سؤال</span>
+                            </div>
+                            <p class="text-xs text-slate-600">جميع أسئلة البنك (القسم الأول + الثاني)</p>
+                        </button>
+
+                        <button type="button" onclick="selectScope('part1')" id="scope-part1"
+                            class="scope-card text-right p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-calmBlue-300 transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-extrabold text-slate-800">القسم الأول</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">1 – 35</span>
+                            </div>
+                            <p class="text-xs text-slate-500">أسئلة على غرار النموذج الترشيحي</p>
+                        </button>
+
+                        <button type="button" onclick="selectScope('part2')" id="scope-part2"
+                            class="scope-card text-right p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-calmBlue-300 transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-extrabold text-slate-800">القسم الثاني</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">36 – 50</span>
+                            </div>
+                            <p class="text-xs text-slate-500">أسئلة مهارات عليا وتحدٍّ إضافي</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mode & Options -->
+                <div class="relative z-10 mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad text-emeraldSoft-600"></i>
+                            2. نمط اللعب والتحدي:
+                        </h3>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="selectMode('training')" id="mode-training"
+                                class="mode-card p-3 rounded-2xl border-2 border-emeraldSoft-600 bg-emeraldSoft-50/70 text-right transition-all">
+                                <div class="font-bold text-emeraldSoft-900 text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-book-open"></i> تدريب هادئ
+                                </div>
+                                <p class="text-[11px] text-slate-600 mt-0.5">بدون مؤقت، تركيز كامل</p>
+                            </button>
+
+                            <button type="button" onclick="selectMode('challenge')" id="mode-challenge"
+                                class="mode-card p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-emeraldSoft-300 text-right transition-all">
+                                <div class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-stopwatch text-amber-500"></i> تحدي السرعة
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">60 ثانية لكل سؤال + نقاط</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-shuffle text-calmBlue-600"></i>
+                            3. ترتيب عرض الأسئلة:
+                        </h3>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="selectOrder('sequential')" id="order-sequential"
+                                class="order-card p-3 rounded-2xl border-2 border-calmBlue-600 bg-calmBlue-50/70 text-right transition-all">
+                                <div class="font-bold text-calmBlue-900 text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-list-ol"></i> بالترتيب
+                                </div>
+                                <p class="text-[11px] text-slate-600 mt-0.5">حسب تسلسل الملف</p>
+                            </button>
+
+                            <button type="button" onclick="selectOrder('random')" id="order-random"
+                                class="order-card p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-calmBlue-300 text-right transition-all">
+                                <div class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-dice"></i> عشوائي
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">خلط الأسئلة للتحدي</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <div class="relative z-10 mt-8 text-center">
+                    <button id="start-btn" onclick="startQuiz()"
+                        class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-l from-calmBlue-600 to-emeraldSoft-600 hover:from-calmBlue-700 hover:to-emeraldSoft-700 text-white font-extrabold text-lg shadow-lg shadow-calmBlue-600/25 hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3 mx-auto">
+                        <span>ابدأ الاختبار الآن</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <p class="text-xs text-slate-400 mt-3">
+                        <i class="fa-regular fa-keyboard ml-1"></i>
+                        تلميح: يمكنك استخدام لوحة المفاتيح (1، 2، 3، 4) لاختيار الإجابة و (Enter) للسؤال التالي
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. QUIZ SCREEN ================= -->
+        <section id="quiz-screen" class="hidden space-y-5">
+            
+            <!-- Top Stats & Progress Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div class="flex items-center gap-2 font-bold text-slate-700">
+                        <span class="px-3 py-1 rounded-xl bg-calmBlue-50 text-calmBlue-700 border border-calmBlue-100">
+                            السؤال <span id="current-q-num">1</span> من <span id="total-q-num">50</span>
+                        </span>
+                        <span id="original-q-badge" class="text-xs text-slate-400 font-medium">
+                            (رقم #1 في البنك)
+                        </span>
+                    </div>
+
+                    <button id="finish-btn" onclick="confirmFinish()"
+                        class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md shadow-rose-600/20 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <span>إنهاء الاختبار</span>
+                    </button>
+
+                    <!-- Score & Streak Counters -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <!-- Streak -->
+                        <div id="streak-container" class="hidden items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 font-bold text-xs streak-badge">
+                            <i class="fa-solid fa-fire text-amber-500"></i>
+                            <span id="streak-count">0</span> متتالية
+                        </div>
+
+                        <!-- Points (Challenge Mode) -->
+                        <div id="points-container" class="hidden items-center gap-1 px-2.5 py-1 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 font-bold text-xs">
+                            <i class="fa-solid fa-star text-purple-500"></i>
+                            <span id="points-count">0</span> نقطة
+                        </div>
+
+                        <!-- Correct / Wrong Pills -->
+                        <div class="flex items-center gap-2 font-bold text-xs sm:text-sm">
+                            <span class="px-2.5 py-1 rounded-xl bg-emeraldSoft-50 text-emeraldSoft-700 border border-emeraldSoft-200 flex items-center gap-1">
+                                <i class="fa-solid fa-check"></i> <span id="correct-count">0</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1">
+                                <i class="fa-solid fa-xmark"></i> <span id="wrong-count">0</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-l from-calmBlue-500 to-emeraldSoft-500 rounded-full transition-all duration-500" style="width: 2%;"></div>
+                </div>
+
+                <!-- Timer Bar (Challenge Mode Only) -->
+                <div id="timer-wrapper" class="hidden pt-1">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1">
+                        <span class="text-slate-500 flex items-center gap-1">
+                            <i class="fa-solid fa-hourglass-half text-amber-500"></i> الوقت المتبقي:
+                        </span>
+                        <span id="timer-text" class="text-calmBlue-700">60 ثانية</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="timer-bar" class="h-full bg-amber-500 transition-all duration-1000 linear" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg shadow-slate-200/50 border border-slate-100 animate-fade-up">
+                
+                <!-- Topic & Level Badges -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-calmBlue-50 text-calmBlue-600 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </span>
+                        <div>
+                            <span class="text-[11px] text-slate-400 block leading-none">المحور التعليمي</span>
+                            <span id="question-topic" class="text-sm font-bold text-calmBlue-800">الإحداثيات والمنتصف</span>
+                        </div>
+                    </div>
+
+                    <span id="question-level-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
+                        نموذج ترشيحي
+                    </span>
+                </div>
+
+                <!-- Question Text -->
+                <div id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-loose mb-7">
+                    <!-- Rendered dynamically with KaTeX -->
+                </div>
+
+                <!-- Options Grid (أ، ب، ج، د) -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Option buttons injected via JS -->
+                </div>
+
+                <!-- Hint / Explanation Box (Hidden until answered) -->
+                <div id="hint-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-l from-calmBlue-50/90 to-emeraldSoft-50/70 border border-calmBlue-200/80 animate-fade-up">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-calmBlue-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div class="space-y-1 flex-grow">
+                            <div class="flex items-center justify-between">
+                                <h4 id="feedback-title" class="font-extrabold text-sm text-calmBlue-900">تلميح الحل المختصر:</h4>
+                                <span id="feedback-status-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+                            </div>
+                            <p id="hint-text" class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1">
+                                <!-- Math hint rendered here -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Question Action Bar -->
+                <div id="next-action-bar" class="hidden mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 hidden sm:inline">اضغط <kbd class="px-2 py-0.5 bg-slate-100 rounded border text-slate-600">Enter</kbd> للمتابعة</span>
+                    <button id="next-btn" onclick="nextQuestion()"
+                        class="w-full sm:w-auto px-7 py-3 rounded-xl bg-calmBlue-600 hover:bg-calmBlue-700 text-white font-bold text-base shadow-md shadow-calmBlue-600/20 transition-all flex items-center justify-center gap-2 mr-auto">
+                        <span id="next-btn-text">السؤال التالي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. RESULTS SCREEN ================= -->
+        <section id="results-screen" class="hidden space-y-6 animate-fade-up">
+
+            <!-- Send status -->
+            <div id="send-status" class="no-print hidden p-4 rounded-2xl border text-sm font-bold flex flex-wrap items-center justify-between gap-3"></div>
+            
+            <!-- Printable Result Card -->
+            <div id="printable-result" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100">
+                
+                <!-- Header -->
+                <div class="text-center border-b border-slate-100 pb-6">
+                    <div id="result-trophy" class="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg shadow-amber-500/25">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+                        اكتمل الاختبار بنجاح!
+                    </h2>
+                    <p id="result-student-display" class="text-calmBlue-700 font-bold text-base mt-1"></p>
+                    <p id="result-message" class="text-slate-600 text-sm sm:text-base mt-2 max-w-xl mx-auto"></p>
+                </div>
+
+                <!-- Main Score Metrics -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 my-6">
+                    <div class="p-4 rounded-2xl bg-calmBlue-50/70 border border-calmBlue-100 text-center">
+                        <span class="text-xs text-slate-500 font-bold block">النتيجة النهائية</span>
+                        <span id="final-score" class="text-2xl sm:text-3xl font-extrabold text-calmBlue-700 mt-1 block">0 / 50</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emeraldSoft-50/70 border border-emeraldSoft-100 text-center">
+                        <span class="text-xs text-slate-500 font-bold block">النسبة المئوية</span>
+                        <span id="final-percentage" class="text-2xl sm:text-3xl font-extrabold text-emeraldSoft-600 mt-1 block">0%</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
+                        <span class="text-xs text-slate-500 font-bold block">أطول سلسلة صحيحة</span>
+                        <span id="final-streak" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1 block">0</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100 text-center">
+                        <span class="text-xs text-slate-500 font-bold block">نقاط التحدي</span>
+                        <span id="final-points" class="text-2xl sm:text-3xl font-extrabold text-purple-600 mt-1 block">0</span>
+                    </div>
+                </div>
+
+                <!-- Unit / Domain Performance Breakdown -->
+                <div class="space-y-4 bg-slate-50/80 p-5 rounded-2xl border border-slate-200/70">
+                    <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-calmBlue-600"></i>
+                        تحليل الأداء حسب الوحدات الدراسية:
+                    </h3>
+                    
+                    <div id="units-breakdown" class="space-y-3">
+                        <!-- Unit progress bars injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Footer Stamp for Print -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-400">
+                    <span>بنك الأسئلة التدريبي: الأشعة والجداء السلمي في الفراغ — النموذج الثاني</span>
+                    <span>إعداد الأستاذ: محمد الشماع • الثالث الثانوي العلمي</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="no-print flex flex-wrap items-center justify-center gap-3">
+                <button id="review-wrong-btn" onclick="startWrongReview()"
+                    class="hidden px-6 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-md shadow-rose-600/20 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>تدريب على الأسئلة الخاطئة (<span id="wrong-review-count">0</span>)</span>
+                </button>
+
+                <button onclick="restartSameQuiz()"
+                    class="px-6 py-3.5 rounded-2xl bg-calmBlue-600 hover:bg-calmBlue-700 text-white font-bold shadow-md shadow-calmBlue-600/20 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>إعادة نفس الاختبار</span>
+                </button>
+
+                <button onclick="window.print()"
+                    class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold shadow-sm transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-print text-calmBlue-600"></i>
+                    <span>طباعة / حفظ النتيجة</span>
+                </button>
+
+                <button onclick="returnHome()"
+                    class="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i>
+                    <span>القائمة الرئيسية</span>
+                </button>
+            </div>
+
+            <!-- Detailed Review Accordion of All Answered Questions -->
+            <div class="no-print bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-extrabold text-slate-800 text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-emeraldSoft-600"></i>
+                        مراجعة إجاباتك التفصيلية
+                    </h3>
+                    <div class="flex gap-2">
+                        <button onclick="filterReview('all')" id="rev-filter-all" class="px-3 py-1 rounded-lg text-xs font-bold bg-calmBlue-600 text-white">الكل</button>
+                        <button onclick="filterReview('wrong')" id="rev-filter-wrong" class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">الخاطئة فقط</button>
+                    </div>
+                </div>
+                <div id="detailed-review-list" class="space-y-3 max-h-[500px] overflow-y-auto pr-1">
+                    <!-- Review items injected here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal Dialog (Replaces alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade-up text-center space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-extrabold text-slate-800">تأكيد الخروج</h3>
+            <p id="modal-body" class="text-slate-600 text-sm leading-relaxed">هل أنت متأكد من رغبتك في إنهاء الجلسة الحالية والعودة إلى القائمة الرئيسية؟</p>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button id="modal-confirm-btn" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors">
+                    نعم، العودة
+                </button>
+                <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 border-t border-slate-200/70 py-4 mt-8 no-print">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+            <p>
+                بنك الأسئلة التدريبي لمادة الرياضيات • الصف الثالث الثانوي العلمي (المنهاج السوري) • إعداد الأستاذ: <strong class="text-slate-700">محمد الشماع</strong>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC & COMPLETE 50-QUESTION DATABASE ================= -->
+    <script>
+        /**
+         * Complete & Scientifically Verified Database of 50 Questions
+         * Unit 1: الأشعة في الفراغ (Vectors in Space)
+         * Unit 2: الجداء السلمي والمستوي والكرة (Dot Product, Planes & Spheres)
+         */
+        const QUESTIONS_DB = [
+            {
+                id: 1,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "المنتصف وإيجاد نقطة",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(5,\\,1,\\,-2)$ و$I(2,\\,-1,\\,3)$ منتصف القطعة $[AB]$ فإنّ إحداثيات $B$ هي:",
+                options: [
+                    { key: "أ", text: "$(7,\\,0,\\,1)$" },
+                    { key: "ب", text: "$(3,\\,2,\\,-5)$" },
+                    { key: "ج", text: "$(-3,\\,-2,\\,5)$" },
+                    { key: "د", text: "$(-1,\\,-3,\\,8)$" }
+                ],
+                correct: "د",
+                hint: "$B=2I-A=(4-5,\\,-2-1,\\,6+2)=(-1,-3,8)$"
+            },
+            {
+                id: 2,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "نظيم تركيب خطي",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ ليكن $\\vec{u}(1,\\,-2,\\,2)$ و$\\vec{v}(2,\\,1,\\,-1)$ فإنّ $\\left\\|2\\vec{u}-\\vec{v}\\right\\|=$",
+                options: [
+                    { key: "أ", text: "$5\\sqrt{2}$" },
+                    { key: "ب", text: "$50$" },
+                    { key: "ج", text: "$7$" },
+                    { key: "د", text: "$\\sqrt{34}$" }
+                ],
+                correct: "أ",
+                hint: "$2\\vec{u}-\\vec{v}=(0,-5,5)\\Rightarrow\\|2\\vec{u}-\\vec{v}\\|=\\sqrt{50}=5\\sqrt{2}$"
+            },
+            {
+                id: 3,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "مركّبات تركيب خطي",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(1,\\,-2,\\,3)$ و$B(4,\\,0,\\,1)$ و$C(2,\\,3,\\,-1)$ فإنّ مركّبات الشعاع $2\\overrightarrow{AB}-\\overrightarrow{AC}$ هي:",
+                options: [
+                    { key: "أ", text: "$(1,\\,-8,\\,6)$" },
+                    { key: "ب", text: "$(5,\\,-1,\\,0)$" },
+                    { key: "ج", text: "$(-5,\\,1,\\,0)$" },
+                    { key: "د", text: "$(7,\\,9,\\,-8)$" }
+                ],
+                correct: "ب",
+                hint: "$\\overrightarrow{AB}(3,2,-2),\\ \\overrightarrow{AC}(1,5,-4)\\Rightarrow 2\\overrightarrow{AB}-\\overrightarrow{AC}=(5,-1,0)$"
+            },
+            {
+                id: 4,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الجداء السلمي",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $\\vec{u}(1,\\,-2,\\,3)$ و$\\vec{v}(2,\\,1,\\,-1)$ فإنّ $(\\vec{u}+\\vec{v})\\cdot(\\vec{u}-\\vec{v})=$",
+                options: [
+                    { key: "أ", text: "$20$" },
+                    { key: "ب", text: "$6$" },
+                    { key: "ج", text: "$-3$" },
+                    { key: "د", text: "$8$" }
+                ],
+                correct: "د",
+                hint: "$(\\vec{u}+\\vec{v})\\cdot(\\vec{u}-\\vec{v})=\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2=14-6=8$"
+            },
+            {
+                id: 5,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "المسافة بين نقطتين",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(-1,\\,2,\\,3)$ و$B(3,\\,-2,\\,0)$ فإنّ $AB=$",
+                options: [
+                    { key: "أ", text: "$41$" },
+                    { key: "ب", text: "$\\sqrt{23}$" },
+                    { key: "ج", text: "$7$" },
+                    { key: "د", text: "$\\sqrt{41}$" }
+                ],
+                correct: "د",
+                hint: "$AB=\\sqrt{16+16+9}=\\sqrt{41}$"
+            },
+            {
+                id: 6,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "علاقة شال",
+                text: "أيًّا كانت النقاط $A$ و$B$ و$C$ و$D$ من الفراغ فإنّ $\\overrightarrow{AB}-\\overrightarrow{CB}+\\overrightarrow{CD}=$",
+                options: [
+                    { key: "أ", text: "$\\overrightarrow{BD}$" },
+                    { key: "ب", text: "$\\overrightarrow{AC}$" },
+                    { key: "ج", text: "$\\overrightarrow{AD}$" },
+                    { key: "د", text: "$\\overrightarrow{DA}$" }
+                ],
+                correct: "ج",
+                hint: "$\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}=\\overrightarrow{AD}$ (علاقة شال)"
+            },
+            {
+                id: 7,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "الحساب الشعاعي في المكعّب",
+                text: "ليكن $ABCDEFGH$ مكعّبًا حيث $E$ فوق $A$ و$G$ مقابلة لـ $A$ فإنّ $\\overrightarrow{CB}+\\overrightarrow{CD}+\\overrightarrow{CG}=$",
+                options: [
+                    { key: "أ", text: "$\\overrightarrow{CA}$" },
+                    { key: "ب", text: "$\\overrightarrow{CF}$" },
+                    { key: "ج", text: "$\\overrightarrow{CE}$" },
+                    { key: "د", text: "$\\overrightarrow{CH}$" }
+                ],
+                correct: "ج",
+                hint: "قاعدة متوازي السطوح: القطر المنطلق من $C$ هو $\\overrightarrow{CE}$"
+            },
+            {
+                id: 8,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "متوازي الأضلاع",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(2,\\,-1,\\,3)$ و$B(4,\\,1,\\,0)$ و$C(1,\\,5,\\,-2)$ فإنّ إحداثيات النقطة $D$ التي تجعل $ABCD$ متوازي أضلاع هي:",
+                options: [
+                    { key: "أ", text: "$(7,\\,5,\\,1)$" },
+                    { key: "ب", text: "$(3,\\,7,\\,-5)$" },
+                    { key: "ج", text: "$(5,\\,-5,\\,5)$" },
+                    { key: "د", text: "$(-1,\\,3,\\,1)$" }
+                ],
+                correct: "د",
+                hint: "$D=A+C-B=(-1,3,1)$"
+            },
+            {
+                id: 9,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "الارتباط الخطّي لشعاعين",
+                text: "ليكن $\\vec{u}(1,a,-2)$ و$\\vec{v}(-3,6,b)$ مرتبطين خطّيًا فإنّ $a+b=$",
+                options: [
+                    { key: "أ", text: "$-8$" },
+                    { key: "ب", text: "$4$" },
+                    { key: "ج", text: "$8$" },
+                    { key: "د", text: "$-4$" }
+                ],
+                correct: "ب",
+                hint: "$\\vec{v}=-3\\vec{u}\\Rightarrow a=-2,\\ b=6\\Rightarrow a+b=4$"
+            },
+            {
+                id: 10,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "الارتباط الخطّي لشعاعين",
+                text: "إذا كان الشعاعان $\\vec{u}(2,m,-4)$ و$\\vec{v}(m,8,-8)$ مرتبطين خطّيًا فإنّ $m=$",
+                options: [
+                    { key: "أ", text: "$-4$" },
+                    { key: "ب", text: "$4$" },
+                    { key: "ج", text: "$8$" },
+                    { key: "د", text: "$2$" }
+                ],
+                correct: "ب",
+                hint: "$\\vec{v}=k\\vec{u}\\Rightarrow-8=-4k\\Rightarrow k=2\\Rightarrow m=2k=4$"
+            },
+            {
+                id: 11,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "الارتباط الخطّي لثلاثة أشعّة",
+                text: "في معلم $\\vec{u}(1,0,2)$ و$\\vec{v}(0,1,1)$ و$\\vec{w}(2,3,m)$. تقع الأشعّة الثلاثة في مستوٍ واحد إذا كان $m=$",
+                options: [
+                    { key: "أ", text: "$1$" },
+                    { key: "ب", text: "$10$" },
+                    { key: "ج", text: "$7$" },
+                    { key: "د", text: "$3$" }
+                ],
+                correct: "ج",
+                hint: "$\\vec{w}=2\\vec{u}+3\\vec{v}\\Rightarrow m=2\\cdot2+3\\cdot1=7$"
+            },
+            {
+                id: 12,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "مركز الأبعاد المتناسبة",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(1,\\,0,\\,2)$ و$B(3,\\,-2,\\,1)$ و$C(0,\\,2,\\,-1)$ فإنّ إحداثيات مركز الأبعاد المتناسبة $G$ للنقاط المثقّلة $(A,2)$ و$(B,-1)$ و$(C,3)$ هي:",
+                options: [
+                    { key: "أ", text: "$(-\\frac{1}{4},\\,2,\\,0)$" },
+                    { key: "ب", text: "$(-\\frac{1}{2},\\,4,\\,0)$" },
+                    { key: "ج", text: "$(\\frac{5}{6},\\,\\frac{2}{3},\\,\\frac{1}{3})$" },
+                    { key: "د", text: "$(\\frac{1}{4},\\,-2,\\,0)$" }
+                ],
+                correct: "أ",
+                hint: "$G=\\dfrac{2A-B+3C}{4}=\\left(-\\dfrac14,\\,2,\\,0\\right)$"
+            },
+            {
+                id: 13,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "شرط وجود مركز الأبعاد",
+                text: "يوجد مركز الأبعاد المتناسبة للنقاط المثقّلة $(A,k-2)$ و$(B,3)$ و$(C,-2)$ إذا وفقط إذا كان:",
+                options: [
+                    { key: "أ", text: "$k\\neq0$" },
+                    { key: "ب", text: "$k\\neq1$" },
+                    { key: "ج", text: "$k\\neq2$" },
+                    { key: "د", text: "$k\\neq-1$" }
+                ],
+                correct: "ب",
+                hint: "الشرط: $(k-2)+3+(-2)\\neq0\\Rightarrow k\\neq1$"
+            },
+            {
+                id: 14,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "مركز ثقل رباعي الوجوه",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ إذا كانت $G(1,\\,1,\\,2)$ مركز ثقل رباعي الوجوه $ABCD$ حيث $A(2,\\,0,\\,1)$ و$B(-1,\\,3,\\,2)$ و$C(3,\\,1,\\,0)$ فإنّ إحداثيات $D$ هي:",
+                options: [
+                    { key: "أ", text: "$(0,\\,0,\\,5)$" },
+                    { key: "ب", text: "$(4,\\,4,\\,3)$" },
+                    { key: "ج", text: "$(0,\\,0,\\,-5)$" },
+                    { key: "د", text: "$(8,\\,8,\\,11)$" }
+                ],
+                correct: "أ",
+                hint: "$D=4G-A-B-C=(4-4,\\,4-4,\\,8-3)=(0,0,5)$"
+            },
+            {
+                id: 15,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "مركز الأبعاد المتناسبة",
+                text: "إذا كانت $G$ مركز الأبعاد المتناسبة للنقطتين المثقّلتين $(A,3)$ و$(B,-1)$ فإنّ:",
+                options: [
+                    { key: "أ", text: "$\\overrightarrow{AG}=-\\dfrac{1}{3}\\overrightarrow{AB}$" },
+                    { key: "ب", text: "$\\overrightarrow{AG}=-\\dfrac{1}{2}\\overrightarrow{AB}$" },
+                    { key: "ج", text: "$\\overrightarrow{AG}=\\dfrac{1}{2}\\overrightarrow{AB}$" },
+                    { key: "د", text: "$\\overrightarrow{AG}=\\dfrac{3}{2}\\overrightarrow{AB}$" }
+                ],
+                correct: "ب",
+                hint: "$G=\\dfrac{3A-B}{2}\\Rightarrow\\overrightarrow{AG}=-\\dfrac12\\overrightarrow{AB}$"
+            },
+            {
+                id: 16,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "التعامد",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ يتعامد الشعاعان $\\vec{u}(a,2,1)$ و$\\vec{v}(a,-3,5)$ إذا كان:",
+                options: [
+                    { key: "أ", text: "$a=1$ أو $a=-1$" },
+                    { key: "ب", text: "$a=0$ أو $a=5$" },
+                    { key: "ج", text: "$a=-1$ فقط" },
+                    { key: "د", text: "$a=1$ فقط" }
+                ],
+                correct: "أ",
+                hint: "$\\vec{u}\\cdot\\vec{v}=a^2-6+5=a^2-1=0\\Rightarrow a=\\pm1$"
+            },
+            {
+                id: 17,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "مثلث قائم",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(1,\\,1,\\,1)$ و$B(3,\\,2,\\,0)$ و$C(0,m,3)$ فإنّ المثلث $ABC$ قائم في $A$ إذا كان $m=$",
+                options: [
+                    { key: "أ", text: "$1$" },
+                    { key: "ب", text: "$-5$" },
+                    { key: "ج", text: "$5$" },
+                    { key: "د", text: "$3$" }
+                ],
+                correct: "ج",
+                hint: "$\\overrightarrow{AB}(2,1,-1),\\ \\overrightarrow{AC}(-1,m-1,2)\\Rightarrow\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=m-5=0$"
+            },
+            {
+                id: 18,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الجداء السلمي دون معلم",
+                text: "ليكن $ABC$ مثلثًا متساويَ الأضلاع طول ضلعه $4$ فإنّ $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=$",
+                options: [
+                    { key: "أ", text: "$8$" },
+                    { key: "ب", text: "$-8$" },
+                    { key: "ج", text: "$-16$" },
+                    { key: "د", text: "$16$" }
+                ],
+                correct: "ب",
+                hint: "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-4\\cdot4\\cos\\dfrac{\\pi}{3}=-8$"
+            },
+            {
+                id: 19,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الجداء السلمي دون معلم",
+                text: "ليكن $ABCDEFGH$ مكعّبًا طول حرفه $3$ حيث $E$ فوق $A$ و$G$ مقابلة لـ $A$ فإنّ $\\overrightarrow{AC}\\cdot\\overrightarrow{AG}=$",
+                options: [
+                    { key: "أ", text: "$9$" },
+                    { key: "ب", text: "$36$" },
+                    { key: "ج", text: "$27$" },
+                    { key: "د", text: "$18$" }
+                ],
+                correct: "د",
+                hint: "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ و$\\overrightarrow{AG}=\\overrightarrow{AC}+\\overrightarrow{AE}\\Rightarrow\\overrightarrow{AC}\\cdot\\overrightarrow{AG}=AC^2=18$"
+            },
+            {
+                id: 20,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الزاوية بين شعاعين",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $\\vec{u}(2,0,2)$ و$\\vec{v}(-1,1,0)$ فإنّ قياس الزاوية الهندسية بين $\\vec{u}$ و$\\vec{v}$ يساوي:",
+                options: [
+                    { key: "أ", text: "$\\dfrac{5\\pi}{6}$" },
+                    { key: "ب", text: "$\\dfrac{3\\pi}{4}$" },
+                    { key: "ج", text: "$\\dfrac{\\pi}{3}$" },
+                    { key: "د", text: "$\\dfrac{2\\pi}{3}$" }
+                ],
+                correct: "د",
+                hint: "$\\cos\\theta=\\dfrac{-2}{2\\sqrt2\\cdot\\sqrt2}=-\\dfrac12\\Rightarrow\\theta=\\dfrac{2\\pi}{3}$"
+            },
+            {
+                id: 21,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الشعاع الناظم",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ أيّ الأشعّة الآتية ناظم على المستوي $4x-6y+2z+7=0$؟",
+                options: [
+                    { key: "أ", text: "$\\vec{n}(-4,-6,2)$" },
+                    { key: "ب", text: "$\\vec{n}(2,-3,1)$" },
+                    { key: "ج", text: "$\\vec{n}(2,3,1)$" },
+                    { key: "د", text: "$\\vec{n}(4,-6,-2)$" }
+                ],
+                correct: "ب",
+                hint: "$(4,-6,2)=2\\,(2,-3,1)$"
+            },
+            {
+                id: 22,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "معادلة مستوٍ",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ معادلة المستوي المارّ بالنقطة $A(2,\\,-1,\\,3)$ ويقبل الشعاع $\\vec{n}(1,\\,-2,\\,2)$ ناظمًا هي:",
+                options: [
+                    { key: "أ", text: "$x-2y+2z+10=0$" },
+                    { key: "ب", text: "$x-2y+2z-10=0$" },
+                    { key: "ج", text: "$x-2y+2z-2=0$" },
+                    { key: "د", text: "$x-2y+2z-6=0$" }
+                ],
+                correct: "ب",
+                hint: "$(x-2)-2(y+1)+2(z-3)=0\\Rightarrow x-2y+2z-10=0$"
+            },
+            {
+                id: 23,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "بُعد نقطة عن مستوٍ",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ ُبعد النقطة $A(1,\\,2,\\,-1)$ عن المستوي $2x-2y+z-8=0$ يساوي:",
+                options: [
+                    { key: "أ", text: "$\\dfrac{5}{3}$" },
+                    { key: "ب", text: "$11$" },
+                    { key: "ج", text: "$\\dfrac{11}{9}$" },
+                    { key: "د", text: "$\\dfrac{11}{3}$" }
+                ],
+                correct: "د",
+                hint: "$d=\\dfrac{|2-4-1-8|}{\\sqrt{4+4+1}}=\\dfrac{11}{3}$"
+            },
+            {
+                id: 24,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الأوضاع النسبية لمستويين",
+                text: "المستويان $P:2x-y+3z-1=0$ و$Q:x+5y+z-4=0$ هما:",
+                options: [
+                    { key: "أ", text: "متوازيان" },
+                    { key: "ب", text: "متعامدان" },
+                    { key: "ج", text: "منطبقان" },
+                    { key: "د", text: "متقاطعان وغير متعامدين" }
+                ],
+                correct: "ب",
+                hint: "$\\vec{n}_P\\cdot\\vec{n}_Q=2-5+3=0$"
+            },
+            {
+                id: 25,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الأوضاع النسبية لمستويين",
+                text: "يكون المستويان $P:2x-my+6z+1=0$ و$Q:x-3y+3z-4=0$ متوازيين إذا كان $m=$",
+                options: [
+                    { key: "أ", text: "$3$" },
+                    { key: "ب", text: "$12$" },
+                    { key: "ج", text: "$-6$" },
+                    { key: "د", text: "$6$" }
+                ],
+                correct: "د",
+                hint: "$\\dfrac{2}{1}=\\dfrac{-m}{-3}=\\dfrac{6}{3}\\Rightarrow m=6$"
+            },
+            {
+                id: 26,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "معادلة كرة",
+                text: "مركز الكرة التي معادلتها $x^2+y^2+z^2-4x+2y-6z+5=0$ ونصف قطرها هما:",
+                options: [
+                    { key: "أ", text: "$\\Omega(2,-1,3)$ ، $R=3$" },
+                    { key: "ب", text: "$\\Omega(2,-1,3)$ ، $R=\\sqrt{19}$" },
+                    { key: "ج", text: "$\\Omega(2,-1,3)$ ، $R=9$" },
+                    { key: "د", text: "$\\Omega(-2,1,-3)$ ، $R=3$" }
+                ],
+                correct: "أ",
+                hint: "$(x-2)^2+(y+1)^2+(z-3)^2=4+1+9-5=9\\Rightarrow R=3$"
+            },
+            {
+                id: 27,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "معادلة كرة",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ معادلة الكرة التي قطرها $[AB]$ حيث $A(1,\\,2,\\,-1)$ و$B(3,\\,0,\\,3)$ هي:",
+                options: [
+                    { key: "أ", text: "$(x-2)^2+(y-1)^2+(z-1)^2=24$" },
+                    { key: "ب", text: "$(x+2)^2+(y+1)^2+(z+1)^2=6$" },
+                    { key: "ج", text: "$(x-2)^2+(y-1)^2+(z-1)^2=6$" },
+                    { key: "د", text: "$(x-2)^2+(y-1)^2+(z-1)^2=\\sqrt{6}$" }
+                ],
+                correct: "ج",
+                hint: "$I(2,1,1)$ و$R^2=\\dfrac{AB^2}{4}=\\dfrac{24}{4}=6$"
+            },
+            {
+                id: 28,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "معادلة كرة",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ معادلة الكرة التي مركزها $\\Omega(1,-2,0)$ وتمرّ بالنقطة $A(3,0,1)$ هي:",
+                options: [
+                    { key: "أ", text: "$(x-1)^2+(y+2)^2+z^2=9$" },
+                    { key: "ب", text: "$(x+1)^2+(y-2)^2+z^2=9$" },
+                    { key: "ج", text: "$(x-1)^2+(y+2)^2+z^2=3$" },
+                    { key: "د", text: "$(x-1)^2+(y+2)^2+z^2=5$" }
+                ],
+                correct: "أ",
+                hint: "$R^2=\\Omega A^2=4+4+1=9$"
+            },
+            {
+                id: 29,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الجداء السلمي ونظيم الشعاع",
+                text: "إذا كان $\\|\\vec{u}\\|=2$ و$\\|\\vec{v}\\|=3$ و$\\vec{u}\\cdot\\vec{v}=-1$ فإنّ $\\|2\\vec{u}-\\vec{v}\\|=$",
+                options: [
+                    { key: "أ", text: "$\\sqrt{29}$" },
+                    { key: "ب", text: "$\\sqrt{21}$" },
+                    { key: "ج", text: "$5$" },
+                    { key: "د", text: "$29$" }
+                ],
+                correct: "أ",
+                hint: "$\\|2\\vec{u}-\\vec{v}\\|^2=4\\cdot4-4(-1)+9=29$"
+            },
+            {
+                id: 30,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الجداء السلمي ونظيم الشعاع",
+                text: "إذا كان $\\|\\vec{u}\\|=3$ و$\\|\\vec{v}\\|=4$ و$\\|\\vec{u}-\\vec{v}\\|=\\sqrt{13}$ فإنّ $\\vec{u}\\cdot\\vec{v}=$",
+                options: [
+                    { key: "أ", text: "$12$" },
+                    { key: "ب", text: "$3$" },
+                    { key: "ج", text: "$-6$" },
+                    { key: "د", text: "$6$" }
+                ],
+                correct: "د",
+                hint: "$13=9+16-2\\,\\vec{u}\\cdot\\vec{v}\\Rightarrow\\vec{u}\\cdot\\vec{v}=6$"
+            },
+            {
+                id: 31,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "تقاطع مستويين",
+                text: "المستويان $P:x+y-z=2$ و$Q:x-y+z=0$ متقاطعان وفق مستقيم ينتمي إليه النقطة:",
+                options: [
+                    { key: "أ", text: "$(1,\\,0,\\,1)$" },
+                    { key: "ب", text: "$(2,\\,0,\\,0)$" },
+                    { key: "ج", text: "$(1,\\,1,\\,0)$" },
+                    { key: "د", text: "$(0,\\,1,\\,1)$" }
+                ],
+                correct: "ج",
+                hint: "$(1,1,0):\\ 1+1-0=2,\\ 1-1+0=0$"
+            },
+            {
+                id: 32,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "معادلة مستوٍ",
+                text: "من بين النقاط الآتية تنتمي إلى المستوي $2x-3y+z=5$ النقطة:",
+                options: [
+                    { key: "أ", text: "$(1,\\,0,\\,2)$" },
+                    { key: "ب", text: "$(0,\\,-1,\\,1)$" },
+                    { key: "ج", text: "$(2,\\,1,\\,1)$" },
+                    { key: "د", text: "$(1,\\,-1,\\,0)$" }
+                ],
+                correct: "د",
+                hint: "$2(1)-3(-1)+0=5$"
+            },
+            {
+                id: 33,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "المستويات المتوازية",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ معادلة المستوي الموازي للمستوي $3x-y+2z-7=0$ والمارّ بالنقطة $A(1,2,-1)$ هي:",
+                options: [
+                    { key: "أ", text: "$3x-y+2z+1=0$" },
+                    { key: "ب", text: "$3x-y+2z-7=0$" },
+                    { key: "ج", text: "$3x-y+2z+7=0$" },
+                    { key: "د", text: "$3x-y+2z-1=0$" }
+                ],
+                correct: "أ",
+                hint: "$3-2-2+d=0\\Rightarrow d=1$"
+            },
+            {
+                id: 34,
+                section: 1,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "متوازي الأضلاع",
+                text: "يكون الرباعي $ABCD$ متوازي أضلاع إذا وفقط إذا كان:",
+                options: [
+                    { key: "أ", text: "$\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{AD}$" },
+                    { key: "ب", text: "$\\overrightarrow{AB}-\\overrightarrow{AD}=\\overrightarrow{AC}$" },
+                    { key: "ج", text: "$\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$" },
+                    { key: "د", text: "$\\overrightarrow{AC}+\\overrightarrow{AD}=\\overrightarrow{AB}$" }
+                ],
+                correct: "ج",
+                hint: "$\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$ خاصية متوازي الأضلاع"
+            },
+            {
+                id: 35,
+                section: 1,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "معادلة كرة",
+                text: "من بين النقاط الآتية تنتمي إلى الكرة التي معادلتها $x^2+y^2+z^2-2x+4y=4$ النقطة:",
+                options: [
+                    { key: "أ", text: "$(1,\\,-2,\\,3)$" },
+                    { key: "ب", text: "$(2,\\,1,\\,1)$" },
+                    { key: "ج", text: "$(1,\\,1,\\,2)$" },
+                    { key: "د", text: "$(3,\\,-2,\\,2)$" }
+                ],
+                correct: "أ",
+                hint: "$1+4+9-2-8=4$"
+            },
+            {
+                id: 36,
+                section: 2,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "مركز ثقل رباعي الوجوه",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(2,-1,3)$ و$B(0,5,1)$ و$C(4,3,-2)$ و$D(-2,1,6)$ و$G$ مركز ثقل رباعي الوجوه $ABCD$ فإنّ $\\|\\overrightarrow{OG}\\|=$",
+                options: [
+                    { key: "أ", text: "$12$" },
+                    { key: "ب", text: "$9$" },
+                    { key: "ج", text: "$3$" },
+                    { key: "د", text: "$\\sqrt{17}$" }
+                ],
+                correct: "ج",
+                hint: "$G=\\dfrac{A+B+C+D}{4}=(1,2,2)\\Rightarrow\\|\\overrightarrow{OG}\\|=\\sqrt{1+4+4}=3$"
+            },
+            {
+                id: 37,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "معادلة مستوٍ",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ معادلة المستوي المارّ بالنقاط $A(2,0,0)$ و$B(0,-3,0)$ و$C(0,0,6)$ هي:",
+                options: [
+                    { key: "أ", text: "$3x-2y+z-6=0$" },
+                    { key: "ب", text: "$2x-3y+6z-6=0$" },
+                    { key: "ج", text: "$3x+2y+z-6=0$" },
+                    { key: "د", text: "$3x-2y+z+6=0$" }
+                ],
+                correct: "أ",
+                hint: "$\\dfrac{x}{2}-\\dfrac{y}{3}+\\dfrac{z}{6}=1\\Rightarrow3x-2y+z-6=0$"
+            },
+            {
+                id: 38,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "بُعد نقطة عن مستوٍ",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ المستويان $P:2x-2y+z+3=0$ و$Q:4x-4y+2z-9=0$ متوازيان والمسافة بينهما تساوي:",
+                options: [
+                    { key: "أ", text: "$4$" },
+                    { key: "ب", text: "$2$" },
+                    { key: "ج", text: "$\\dfrac{5}{2}$" },
+                    { key: "د", text: "$\\dfrac{3}{2}$" }
+                ],
+                correct: "ج",
+                hint: "$Q:\\ 2x-2y+z-\\dfrac92=0\\Rightarrow d=\\dfrac{\\left|3+\\frac92\\right|}{3}=\\dfrac52$"
+            },
+            {
+                id: 39,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "معادلة كرة",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $\\Omega(1,2,-1)$ ولتكن $S$ الكرة التي مركزها $\\Omega$ وتمسّ المستوي $2x+y-2z+9=0$ فإنّ معادلة $S$ هي:",
+                options: [
+                    { key: "أ", text: "$(x-1)^2+(y-2)^2+(z+1)^2=5$" },
+                    { key: "ب", text: "$(x-1)^2+(y-2)^2+(z+1)^2=15$" },
+                    { key: "ج", text: "$(x-1)^2+(y-2)^2+(z+1)^2=25$" },
+                    { key: "د", text: "$(x-1)^2+(y-2)^2+(z+1)^2=225$" }
+                ],
+                correct: "ج",
+                hint: "$R=d(\\Omega,P)=\\dfrac{|2+2+2+9|}{3}=5$"
+            },
+            {
+                id: 40,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "المستوي المحوري",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(3,-1,2)$ و$B(-1,3,0)$ فإنّ معادلة المستوي المحوري للقطعة $[AB]$ هي:",
+                options: [
+                    { key: "أ", text: "$2x-2y+z-1=0$" },
+                    { key: "ب", text: "$2x+2y+z-1=0$" },
+                    { key: "ج", text: "$2x-2y+z+1=0$" },
+                    { key: "د", text: "$2x-2y+z-2=0$" }
+                ],
+                correct: "أ",
+                hint: "$I(1,1,1),\\ \\overrightarrow{AB}\\parallel\\vec{n}(2,-2,1)\\Rightarrow2x-2y+z-1=0$"
+            },
+            {
+                id: 41,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "مجموعة نقاط",
+                text: "لتكن $A$ و$B$ نقطتين مختلفتين من الفراغ فإنّ مجموعة النقاط $M$ التي تحقّق $\\overrightarrow{MA}\\cdot\\overrightarrow{AB}=0$ هي:",
+                options: [
+                    { key: "أ", text: "المستوي المحوري للقطعة $[AB]$" },
+                    { key: "ب", text: "المستوي المارّ بـ $A$ والعمودي على $(AB)$" },
+                    { key: "ج", text: "كرة قطرها $[AB]$" },
+                    { key: "د", text: "المستقيم $(AB)$" }
+                ],
+                correct: "ب",
+                hint: "$\\overrightarrow{MA}\\cdot\\overrightarrow{AB}=0\\Rightarrow\\overrightarrow{MA}\\perp\\overrightarrow{AB}$"
+            },
+            {
+                id: 42,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "مجموعة نقاط",
+                text: "لتكن $A$ و$B$ نقطتين مختلفتين و$G$ مركز الأبعاد المتناسبة للنقطتين المثقّلتين $(A,1)$ و$(B,2)$ فإنّ مجموعة النقاط $M$ التي تحقّق $\\left\\|\\overrightarrow{MA}+2\\overrightarrow{MB}\\right\\|=3AB$ هي كرة:",
+                options: [
+                    { key: "أ", text: "مركزها منتصف $[AB]$ ونصف قطرها $AB$" },
+                    { key: "ب", text: "مركزها $G$ ونصف قطرها $3AB$" },
+                    { key: "ج", text: "مركزها $G$ ونصف قطرها $AB$" },
+                    { key: "د", text: "مركزها $G$ ونصف قطرها $\\dfrac{AB}{3}$" }
+                ],
+                correct: "ج",
+                hint: "$\\overrightarrow{MA}+2\\overrightarrow{MB}=3\\overrightarrow{MG}\\Rightarrow3MG=3AB\\Rightarrow MG=AB$"
+            },
+            {
+                id: 43,
+                section: 2,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "تركيب خطّي",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $\\vec{u}(1,2,0)$ و$\\vec{v}(0,1,-1)$ و$\\vec{w}(3,-1,7)$ فإنّ $\\vec{w}=a\\vec{u}+b\\vec{v}$ حيث $a+b=$",
+                options: [
+                    { key: "أ", text: "$4$" },
+                    { key: "ب", text: "$-10$" },
+                    { key: "ج", text: "$10$" },
+                    { key: "د", text: "$-4$" }
+                ],
+                correct: "د",
+                hint: "$a=3,\\ b=-7\\Rightarrow a+b=-4$"
+            },
+            {
+                id: 44,
+                section: 2,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "ثلاثة أشعّة في مستوٍ واحد",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $\\vec{u}(1,2,-1)$ و$\\vec{v}(2,-1,1)$ و$\\vec{w}(m,3,1)$. إذا كانت الأشعّة الثلاثة مرتبطة خطّيًا فإنّ $m=$",
+                options: [
+                    { key: "أ", text: "$14$" },
+                    { key: "ب", text: "$13$" },
+                    { key: "ج", text: "$11$" },
+                    { key: "د", text: "$8$" }
+                ],
+                correct: "أ",
+                hint: "$a=4,\\ b=5\\Rightarrow m=a+2b=14$"
+            },
+            {
+                id: 45,
+                section: 2,
+                unit: "الوحدة الأولى: الأشعة في الفراغ",
+                topic: "استقامة ثلاث نقاط",
+                text: "في معلم $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(1,-1,2)$ و$B(2,1,4)$ و$C(m,3,n)$ فإنّ النقاط $A$ و$B$ و$C$ على استقامة واحدة إذا كان $m+n=$",
+                options: [
+                    { key: "أ", text: "$3$" },
+                    { key: "ب", text: "$12$" },
+                    { key: "ج", text: "$7$" },
+                    { key: "د", text: "$9$" }
+                ],
+                correct: "د",
+                hint: "$\\overrightarrow{AC}=2\\overrightarrow{AB}\\Rightarrow(m,n)=(3,6)\\Rightarrow m+n=9$"
+            },
+            {
+                id: 46,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "الزاوية بين شعاعين",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(0,1,2)$ و$B(1,2,2)$ و$C(1,3,3)$ فإنّ قياس الزاوية $\\widehat{BAC}$ يساوي:",
+                options: [
+                    { key: "أ", text: "$\\dfrac{\\pi}{4}$" },
+                    { key: "ب", text: "$\\dfrac{\\pi}{6}$" },
+                    { key: "ج", text: "$\\dfrac{\\pi}{3}$" },
+                    { key: "د", text: "$\\dfrac{\\pi}{2}$" }
+                ],
+                correct: "ب",
+                hint: "$\\cos\\widehat{BAC}=\\dfrac{3}{\\sqrt2\\cdot\\sqrt6}=\\dfrac{\\sqrt3}{2}\\Rightarrow\\widehat{BAC}=\\dfrac{\\pi}{6}$"
+            },
+            {
+                id: 47,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "رباعي الوجوه المنتظم",
+                text: "ليكن $ABCD$ رباعي وجوه منتظمًا طول حرفه $2$ فإنّ $\\left\\|\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}\\right\\|=$",
+                options: [
+                    { key: "أ", text: "$2\\sqrt{6}$" },
+                    { key: "ب", text: "$2\\sqrt{3}$" },
+                    { key: "ج", text: "$6$" },
+                    { key: "د", text: "$24$" }
+                ],
+                correct: "أ",
+                hint: "$\\|\\ldots\\|^2=3\\cdot4+2(2+2+2)=24\\Rightarrow\\|\\ldots\\|=2\\sqrt6$"
+            },
+            {
+                id: 48,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "تقاطع كرة مع مستوٍ",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ تقاطع الكرة التي مركزها $\\Omega(1,-2,3)$ ونصف قطرها $5$ مع المستوي $2x+2y+z+8=0$ هو دائرة نصف قطرها:",
+                options: [
+                    { key: "أ", text: "$3$" },
+                    { key: "ب", text: "$\\sqrt{34}$" },
+                    { key: "ج", text: "$4$" },
+                    { key: "د", text: "$5$" }
+                ],
+                correct: "ج",
+                hint: "$d(\\Omega,P)=\\dfrac{|2-4+3+8|}{3}=3\\Rightarrow r=\\sqrt{25-9}=4$"
+            },
+            {
+                id: 49,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "المسقط القائم على مستوٍ",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ لتكن $A(2,\\,-1,\\,3)$ فإنّ إحداثيات المسقط القائم $H$ للنقطة $A$ على المستوي $2x-y+2z-2=0$ هي:",
+                options: [
+                    { key: "أ", text: "$(1,\\,-\\frac{1}{2},\\,2)$" },
+                    { key: "ب", text: "$(0,\\,0,\\,1)$" },
+                    { key: "ج", text: "$(-2,\\,1,\\,-1)$" },
+                    { key: "د", text: "$(4,\\,-2,\\,5)$" }
+                ],
+                correct: "ب",
+                hint: "$H=A-\\dfrac{\\vec{n}\\cdot A+d}{\\|\\vec{n}\\|^2}\\vec{n}=A-\\dfrac99\\vec{n}=(0,0,1)$"
+            },
+            {
+                id: 50,
+                section: 2,
+                unit: "الوحدة الثانية: الجداء السلمي في الفراغ",
+                topic: "تعامد مستويين",
+                text: "في معلم متجانس $\\left(O;\\vec{i},\\vec{j},\\vec{k}\\right)$ يكون المستويان $P:mx+(m+1)y-2z+5=0$ و$Q:2x-y+z-4=0$ متعامدين إذا كان $m=$",
+                options: [
+                    { key: "أ", text: "$1$" },
+                    { key: "ب", text: "$3$" },
+                    { key: "ج", text: "$-3$" },
+                    { key: "د", text: "$5$" }
+                ],
+                correct: "ب",
+                hint: "$\\vec{n}_P\\cdot\\vec{n}_Q=2m-(m+1)-2=m-3=0$"
+            }
+        ];
+
+        // --- Application State ---
+        let config = {
+            scope: 'all',       // 'all', 'part1', 'part2'
+            mode: 'training',   // 'training', 'challenge'
+            order: 'sequential' // 'sequential', 'random'
+        };
+
+        let quizState = {
+            questions: [],
+            currentIndex: 0,
+            correctCount: 0,
+            wrongCount: 0,
+            streak: 0,
+            maxStreak: 0,
+            points: 0,
+            answered: false,
+            userAnswers: [], // { question, selectedKey, isCorrect }
+            timerInterval: null,
+            timeLeft: 60,
+            soundEnabled: true
+        };
+
+        // --- Sound Effects (Web Audio API - No External Files) ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(type) {
+            if (!quizState.soundEnabled) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                // Pleasant ascending major chord chime
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                osc.start(now);
+                osc.stop(now + 0.45);
+            } else if (type === 'wrong') {
+                // Soft low buzz
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } else if (type === 'finish') {
+                // Victory fanfare
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.1);
+                osc.frequency.setValueAtTime(783.99, now + 0.2);
+                osc.frequency.setValueAtTime(1046.50, now + 0.3);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+                osc.start(now);
+                osc.stop(now + 0.7);
+            }
+        }
+
+        function toggleSound() {
+            quizState.soundEnabled = !quizState.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = quizState.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-400';
+        }
+
+        // --- KaTeX Rendering Helper ---
+        function renderMath(element) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // --- Configuration Selection Handlers ---
+        function selectScope(scope) {
+            config.scope = scope;
+            document.querySelectorAll('.scope-card').forEach(btn => {
+                btn.classList.remove('border-calmBlue-600', 'bg-calmBlue-50/60');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            const active = document.getElementById(`scope-${scope}`);
+            active.classList.remove('border-slate-200', 'bg-white');
+            active.classList.add('border-calmBlue-600', 'bg-calmBlue-50/60');
+        }
+
+        function selectMode(mode) {
+            config.mode = mode;
+            document.querySelectorAll('.mode-card').forEach(btn => {
+                btn.classList.remove('border-emeraldSoft-600', 'bg-emeraldSoft-50/70');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            const active = document.getElementById(`mode-${mode}`);
+            active.classList.remove('border-slate-200', 'bg-white');
+            active.classList.add('border-emeraldSoft-600', 'bg-emeraldSoft-50/70');
+        }
+
+        function selectOrder(order) {
+            config.order = order;
+            document.querySelectorAll('.order-card').forEach(btn => {
+                btn.classList.remove('border-calmBlue-600', 'bg-calmBlue-50/70');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            const active = document.getElementById(`order-${order}`);
+            active.classList.remove('border-slate-200', 'bg-white');
+            active.classList.add('border-calmBlue-600', 'bg-calmBlue-50/70');
+        }
+
+        // --- Quiz Initialization ---
+        function startQuiz(customQuestionsList = null) {
+            // Full (three-part) name is mandatory before a fresh quiz can start
+            if (!customQuestionsList && !validateNameField(true)) return;
+            quizState.isCustomRun = !!customQuestionsList;
+            quizState.resultSent = false;
+            quizState.sheetSent = false;
+            let selectedQuestions = [];
+
+            if (customQuestionsList) {
+                selectedQuestions = [...customQuestionsList];
+            } else {
+                if (config.scope === 'part1') {
+                    selectedQuestions = QUESTIONS_DB.filter(q => q.section === 1);
+                } else if (config.scope === 'part2') {
+                    selectedQuestions = QUESTIONS_DB.filter(q => q.section === 2);
+                } else {
+                    selectedQuestions = [...QUESTIONS_DB];
+                }
+
+                if (config.order === 'random') {
+                    selectedQuestions = shuffleArray(selectedQuestions);
+                }
+            }
+
+            quizState.questions = selectedQuestions;
+            quizState.currentIndex = 0;
+            quizState.correctCount = 0;
+            quizState.wrongCount = 0;
+            quizState.streak = 0;
+            quizState.maxStreak = 0;
+            quizState.points = 0;
+            quizState.userAnswers = [];
+
+            // UI Switching
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('home-btn').classList.remove('hidden');
+
+            // Challenge mode UI elements
+            if (config.mode === 'challenge') {
+                document.getElementById('timer-wrapper').classList.remove('hidden');
+                document.getElementById('points-container').classList.remove('hidden');
+                document.getElementById('points-container').classList.add('flex');
+            } else {
+                document.getElementById('timer-wrapper').classList.add('hidden');
+                document.getElementById('points-container').classList.add('hidden');
+                document.getElementById('points-container').classList.remove('flex');
+            }
+
+            updateTopStats();
+            renderQuestion();
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // --- Render Current Question ---
+        function renderQuestion() {
+            clearInterval(quizState.timerInterval);
+            quizState.answered = false;
+
+            const q = quizState.questions[quizState.currentIndex];
+            const total = quizState.questions.length;
+
+            // Update headers & progress
+            document.getElementById('current-q-num').textContent = quizState.currentIndex + 1;
+            document.getElementById('total-q-num').textContent = total;
+            document.getElementById('original-q-badge').textContent = `(السؤال #${q.id} في البنك)`;
+            document.getElementById('progress-bar').style.width = `${((quizState.currentIndex + 1) / total) * 100}%`;
+
+            // Topic & Section Badge
+            document.getElementById('question-topic').textContent = q.topic;
+            const levelBadge = document.getElementById('question-level-badge');
+            if (q.section === 1) {
+                levelBadge.textContent = "نموذج ترشيحي (1–35)";
+                levelBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200";
+            } else {
+                levelBadge.textContent = "مستوى أعلى (36–50)";
+                levelBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200";
+            }
+
+            // Question Text
+            const qTextEl = document.getElementById('question-text');
+            qTextEl.innerHTML = q.text;
+
+            // Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.key = opt.key;
+                btn.onclick = () => handleAnswer(opt.key);
+                btn.className = `option-btn group w-full text-right p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/50 hover:bg-calmBlue-50/60 hover:border-calmBlue-400 transition-all flex items-center gap-3.5 shadow-2xs`;
+
+                btn.innerHTML = `
+                    <span class="opt-letter w-10 h-10 rounded-xl bg-white border border-slate-200 group-hover:border-calmBlue-400 group-hover:text-calmBlue-700 font-extrabold text-slate-700 flex items-center justify-center shrink-0 transition-colors shadow-2xs">
+                        ${opt.key}
+                    </span>
+                    <span class="opt-content font-bold text-slate-800 text-base sm:text-lg flex-grow">
+                        ${opt.text}
+                    </span>
+                    <span class="opt-status-icon hidden text-lg shrink-0"></span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Hide Hint & Next Bar
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('next-action-bar').classList.add('hidden');
+
+            // Update Next Button Text on last question
+            const nextBtnText = document.getElementById('next-btn-text');
+            nextBtnText.textContent = (quizState.currentIndex === total - 1) ? "عرض النتيجة النهائية" : "السؤال التالي";
+
+            // Render Math via KaTeX
+            renderMath(document.getElementById('question-card'));
+
+            // Start Timer if Challenge Mode
+            if (config.mode === 'challenge') {
+                startQuestionTimer();
+            }
+        }
+
+        function startQuestionTimer() {
+            quizState.timeLeft = 60;
+            const timerText = document.getElementById('timer-text');
+            const timerBar = document.getElementById('timer-bar');
+            
+            timerText.textContent = `60 ثانية`;
+            timerText.className = 'text-calmBlue-700 font-bold';
+            timerBar.style.width = '100%';
+            timerBar.className = 'h-full bg-amber-500 transition-all duration-1000 linear';
+
+            quizState.timerInterval = setInterval(() => {
+                quizState.timeLeft--;
+                timerText.textContent = `${quizState.timeLeft} ثانية`;
+                timerBar.style.width = `${(quizState.timeLeft / 60) * 100}%`;
+
+                if (quizState.timeLeft <= 10) {
+                    timerText.className = 'text-rose-600 font-extrabold animate-pulse';
+                    timerBar.className = 'h-full bg-rose-500 transition-all duration-1000 linear';
+                }
+
+                if (quizState.timeLeft <= 0) {
+                    clearInterval(quizState.timerInterval);
+                    handleAnswer(null, true); // Time out
+                }
+            }, 1000);
+        }
+
+        // --- Handle Option Selection ---
+        function handleAnswer(selectedKey, isTimeout = false) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            clearInterval(quizState.timerInterval);
+
+            const q = quizState.questions[quizState.currentIndex];
+            const isCorrect = !isTimeout && (selectedKey === q.correct);
+
+            // Update Scores & Streaks
+            if (isCorrect) {
+                quizState.correctCount++;
+                quizState.streak++;
+                if (quizState.streak > quizState.maxStreak) quizState.maxStreak = quizState.streak;
+                
+                // Calculate Challenge Points (Base 10 + speed bonus + streak bonus)
+                const speedBonus = config.mode === 'challenge' ? Math.ceil(quizState.timeLeft / 6) : 0;
+                const streakBonus = Math.min(quizState.streak * 2, 10);
+                quizState.points += (10 + speedBonus + streakBonus);
+                
+                playTone('correct');
+            } else {
+                quizState.wrongCount++;
+                quizState.streak = 0;
+                playTone('wrong');
+            }
+
+            // Record User Answer
+            quizState.userAnswers.push({
+                question: q,
+                selectedKey: isTimeout ? 'انتهى الوقت' : selectedKey,
+                isCorrect: isCorrect
+            });
+
+            updateTopStats();
+
+            // Style Option Buttons
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-calmBlue-50/60', 'hover:border-calmBlue-400');
+                const key = btn.dataset.key;
+                const letterBox = btn.querySelector('.opt-letter');
+                const statusIcon = btn.querySelector('.opt-status-icon');
+
+                if (key === q.correct) {
+                    // Correct Option Highlight (Emerald Green)
+                    btn.classList.remove('border-slate-200', 'bg-slate-50/50');
+                    btn.classList.add('border-emeraldSoft-600', 'bg-emeraldSoft-50', 'text-emeraldSoft-900');
+                    letterBox.classList.remove('bg-white', 'border-slate-200', 'text-slate-700');
+                    letterBox.classList.add('bg-emeraldSoft-600', 'border-emeraldSoft-600', 'text-white');
+                    statusIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emeraldSoft-600"></i>';
+                    statusIcon.classList.remove('hidden');
+                } else if (key === selectedKey && !isCorrect) {
+                    // Wrong Selected Option Highlight (Soft Rose Red)
+                    btn.classList.remove('border-slate-200', 'bg-slate-50/50');
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                    letterBox.classList.remove('bg-white', 'border-slate-200', 'text-slate-700');
+                    letterBox.classList.add('bg-rose-600', 'border-rose-600', 'text-white');
+                    statusIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600"></i>';
+                    statusIcon.classList.remove('hidden');
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            // Show Hint & Feedback Box
+            const hintBox = document.getElementById('hint-box');
+            const statusBadge = document.getElementById('feedback-status-badge');
+            const hintText = document.getElementById('hint-text');
+
+            if (isTimeout) {
+                statusBadge.textContent = "انتهى الوقت!";
+                statusBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800";
+            } else if (isCorrect) {
+                statusBadge.textContent = "إجابة صحيحة أحسنت!";
+                statusBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emeraldSoft-100 text-emeraldSoft-800";
+            } else {
+                statusBadge.textContent = `إجابة خاطئة (الصحيح: ${q.correct})`;
+                statusBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
+            }
+
+            hintText.innerHTML = q.hint;
+            hintBox.classList.remove('hidden');
+            renderMath(hintBox);
+
+            // Show Next Button
+            document.getElementById('next-action-bar').classList.remove('hidden');
+        }
+
+        function updateTopStats() {
+            document.getElementById('correct-count').textContent = quizState.correctCount;
+            document.getElementById('wrong-count').textContent = quizState.wrongCount;
+            document.getElementById('points-count').textContent = quizState.points;
+
+            const streakContainer = document.getElementById('streak-container');
+            if (quizState.streak >= 2) {
+                streakContainer.classList.remove('hidden');
+                streakContainer.classList.add('flex');
+                document.getElementById('streak-count').textContent = quizState.streak;
+            } else {
+                streakContainer.classList.add('hidden');
+                streakContainer.classList.remove('flex');
+            }
+        }
+
+        function nextQuestion() {
+            if (quizState.currentIndex < quizState.questions.length - 1) {
+                quizState.currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // --- Show Results Screen ---
+        function showResults() {
+            clearInterval(quizState.timerInterval);
+            playTone('finish');
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            const total = quizState.questions.length;
+            const correct = quizState.correctCount;
+            const percentage = Math.round((correct / total) * 100);
+
+            // Student Name
+            const nameInput = document.getElementById('student-name').value.trim();
+            const studentDisplay = document.getElementById('result-student-display');
+            studentDisplay.textContent = nameInput ? `الطالب المتميز: ${nameInput}` : "بطاقة أداء الطالب";
+
+            // Trophy & Motivational Message
+            const trophy = document.getElementById('result-trophy');
+            const msg = document.getElementById('result-message');
+
+            if (percentage >= 90) {
+                trophy.className = "w-20 h-20 rounded-3xl bg-gradient-to-br from-emeraldSoft-500 to-emeraldSoft-600 text-white flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg";
+                msg.textContent = "أداء استثنائي وممتاز! إتقان رائع لمفاهيم الأشعة والجداء السلمي في الفراغ، أنت جاهز تماماً للامتحان الوزاري.";
+            } else if (percentage >= 70) {
+                trophy.className = "w-20 h-20 rounded-3xl bg-gradient-to-br from-calmBlue-500 to-calmBlue-600 text-white flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg";
+                msg.textContent = "نتيجة جيدة جداً! لديك أساس متين، راجع تلميحات الأسئلة القليلة التي أخطأت بها لتصل إلى العلامة التامة.";
+            } else if (percentage >= 50) {
+                trophy.className = "w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg";
+                msg.textContent = "بداية طيبة! ننصحك بمراجعة القوانين الأساسية والتدرب مرة أخرى على الأسئلة الخاطئة لترسيخ الأفكار.";
+            } else {
+                trophy.className = "w-20 h-20 rounded-3xl bg-gradient-to-br from-slate-500 to-slate-600 text-white flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg";
+                msg.textContent = "لا بأس، التعلم رحلة مستمرة! استعن بتلميحات الحل المرفقة لكل سؤال وأعد المحاولة وستلاحظ تحسناً كبيراً.";
+            }
+
+            // Metrics
+            document.getElementById('final-score').textContent = `${correct} / ${total}`;
+            document.getElementById('final-percentage').textContent = `${percentage}%`;
+            document.getElementById('final-streak').textContent = quizState.maxStreak;
+            document.getElementById('final-points').textContent = quizState.points;
+
+            // Review Wrong Button
+            const wrongAnswers = quizState.userAnswers.filter(a => !a.isCorrect);
+            const reviewWrongBtn = document.getElementById('review-wrong-btn');
+            if (wrongAnswers.length > 0) {
+                reviewWrongBtn.classList.remove('hidden');
+                document.getElementById('wrong-review-count').textContent = wrongAnswers.length;
+            } else {
+                reviewWrongBtn.classList.add('hidden');
+            }
+
+            // Unit Breakdown Analysis
+            renderUnitsBreakdown();
+
+            // Render Detailed Review List
+            renderDetailedReview('all');
+
+            // Send the result to the teacher
+            if (!quizState.isCustomRun) {
+                sendResultToTeacher(quizState.userAnswers, total, correct, percentage);
+            } else {
+                showSendStatus('info', 'هذه جلسة إعادة تدريب، لذلك لم تُرسَل نتيجتها (أُرسلت النتيجة الأساسية عند إنهاء الاختبار الأول).');
+            }
+        }
+
+        // ================= Email: validation + sending =================
+        const TEACHER_EMAIL = 'mnht1979@gmail.com';
+                const WEB3FORMS_KEY = 'f5012dac-14bd-41ad-804e-b28f6ab3530f';
+        const APPS_SCRIPT_URL = '';
+        // ====== رابط جدول النتائج (Google Sheets) — ضعه هنا بعد النشر ======
+        const SHEET_URL = 'https://script.google.com/macros/s/AKfycby7LLnpYsHtKcIxFxJ2mspcL9nPc9WOgf6DLrY2p5kJMAlFAmY_EJIydAMstBq2NAMZ/exec';
+        const QUIZ_TITLE = 'اختبار الأشعة (النموذج الثاني)';
+
+        function validateNameField(showError) {
+            const input = document.getElementById('student-name');
+            const err = document.getElementById('name-error');
+            const parts = input.value.trim().split(/\s+/).filter(w => w.length >= 2);
+            const ok = parts.length >= 3;
+            if (ok) {
+                err.classList.add('hidden');
+                input.classList.remove('border-rose-400');
+            } else if (showError) {
+                err.classList.remove('hidden');
+                input.classList.add('border-rose-400');
+                input.focus();
+            }
+            return ok;
+        }
+
+        function confirmFinish() {
+            const total = quizState.questions.length;
+            const left = total - quizState.userAnswers.length;
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = 'إنهاء الاختبار';
+            document.getElementById('modal-body').textContent = left > 0
+                ? `لم تُجب بعد عن ${left} سؤال، وستُحسب خاطئة. هل تريد إنهاء الاختبار وإرسال النتيجة؟`
+                : 'هل تريد إنهاء الاختبار وعرض نتيجتك وإرسالها إلى الأستاذ؟';
+            document.getElementById('modal-confirm-btn').textContent = 'نعم، إنهاء';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('modal-confirm-btn').onclick = () => {
+                closeModal();
+                // Unanswered questions are recorded as wrong
+                const answeredIds = new Set(quizState.userAnswers.map(a => a.question.id));
+                quizState.questions.forEach(q => {
+                    if (!answeredIds.has(q.id)) {
+                        quizState.userAnswers.push({ question: q, selectedKey: 'لم يُجب', isCorrect: false });
+                        quizState.wrongCount++;
+                    }
+                });
+                showResults();
+            };
+        }
+
+        function showSendStatus(type, html, retry, mailto, openMail) {
+            const box = document.getElementById('send-status');
+            const styles = {
+                loading: 'bg-sky-50 border-sky-200 text-sky-800',
+                ok: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+                error: 'bg-rose-50 border-rose-200 text-rose-800',
+                info: 'bg-slate-50 border-slate-200 text-slate-600'
+            };
+            box.className = 'no-print p-4 rounded-2xl border text-sm font-bold flex flex-wrap items-center justify-between gap-3 ' + styles[type];
+            box.innerHTML = `<span>${html}</span>` +
+                (openMail ? `<button onclick="sendViaMailto()" class="px-4 py-2 rounded-xl bg-calmBlue-600 hover:bg-calmBlue-700 text-white text-xs font-bold"><i class="fa-solid fa-paper-plane ml-1"></i> فتح تطبيق البريد لإرسال النتيجة</button>` : '') +
+                (retry ? `<span class="flex gap-2"><button onclick="retrySend()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">إعادة محاولة الإرسال</button>` + (mailto ? `<button onclick="sendViaMailto()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold">إرسال عبر البريد</button>` : '') + `</span>` : '');
+        }
+
+        let lastPayload = null;
+        let lastMailBody = '';
+
+        function plainText(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); }
+
+        function buildMailBody(name, records, total, correct, percentage) {
+            const ok = [], bad = [];
+            records.forEach((r, i) => {
+                if (r.isCorrect) ok.push(i + 1);
+                else bad.push(`${i + 1}:${r.selectedKey === 'لم يُجب' || r.selectedKey === 'انتهى الوقت' ? '-' : r.selectedKey}>${r.question.correct}`);
+            });
+            return `الطالب: ${name}\n` +
+                `النتيجة: ${correct}/${total} (${percentage}%)\n` +
+                `نقاط: ${quizState.points} | ${config.mode === 'challenge' ? 'تحدي' : 'تدريب'}\n` +
+                `صحيحة: ${ok.join(',') || '-'}\n` +
+                `خاطئة (رقم:إجابته>الصحيحة): ${bad.join(' ') || '-'}`;
+        }
+
+        function sendViaMailto() {
+            const subject = (lastPayload && lastPayload._subject) || ('نتيجة ' + QUIZ_TITLE);
+            window.location.href = 'mailto:' + TEACHER_EMAIL +
+                '?subject=' + encodeURIComponent(subject) +
+                '&body=' + encodeURIComponent(lastMailBody);
+        }
+
+        function sendResultToTeacher(records, total, correct, percentage) {
+            const name = document.getElementById('student-name').value.trim().replace(/\s+/g, ' ');
+            const wrong = total - correct;
+
+            const details = records.map((r, i) => {
+                const q = r.question;
+                const correctOpt = q.options.find(o => o.key === q.correct);
+                const userOpt = q.options.find(o => o.key === r.selectedKey);
+                let line = `${i + 1}) [${r.isCorrect ? 'صحيح' : 'خطأ'}] ${plainText(q.text)}\n`;
+                line += `   الإجابة الصحيحة (${q.correct}): ${plainText(correctOpt ? correctOpt.text : '')}\n`;
+                if (!r.isCorrect) line += `   إجابة الطالب (${r.selectedKey}): ${plainText(userOpt ? userOpt.text : r.selectedKey)}\n`;
+                return line;
+            }).join('\n');
+
+            lastPayload = {
+                _subject: `نتيجة ${QUIZ_TITLE} - ${name} - ${correct}/${total} (${percentage}%)`,
+                name: name,
+                score: `${correct} / ${total}`,
+                percentage: `${percentage}%`,
+                correct_answers: correct,
+                wrong_answers: wrong,
+                best_streak: quizState.maxStreak,
+                points: quizState.points,
+                mode: config.mode === 'challenge' ? 'تحدي بالوقت' : 'تدريب',
+                finished_at: new Date().toLocaleString('ar-SY'),
+                details: '\n' + details
+            };
+            lastMailBody = buildMailBody(name, records, total, correct, percentage);
+            sendToSheet(name, `${correct} من ${total} — النموذج الثاني`);
+            if (WEB3FORMS_KEY || APPS_SCRIPT_URL) {
+                postPayload();
+            } else {
+                showSendStatus('info', '<i class="fa-solid fa-envelope-open-text ml-1"></i> فُتح تطبيق البريد ومعه عنوان الأستاذ ونتيجتك — اضغط «إرسال» داخل تطبيق البريد لإتمام الإرسال.', false, false, true);
+                sendViaMailto();
+            }
+        }
+
+        // Append "name + score" to the Google Sheet (once per finished quiz)
+        async function sendToSheet(name, score) {
+            if (!SHEET_URL || quizState.sheetSent) return;
+            try {
+                const res = await fetch(SHEET_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ name: name, score: score })
+                });
+                const data = await res.json();
+                if (data && data.ok === true) quizState.sheetSent = true;
+                else console.error('Sheet error:', data);
+            } catch (e) { console.error('Sheet send failed:', e); }
+        }
+
+        function retrySend() { postPayload(); }
+
+        async function postPayload() {
+            if (!lastPayload || quizState.resultSent) return;
+            showSendStatus('loading', '<i class="fa-solid fa-spinner fa-spin ml-1"></i> جارٍ إرسال نتيجتك إلى الأستاذ...');
+            let reason = '';
+            try {
+                let res, data;
+                if (WEB3FORMS_KEY) {
+                    const p = lastPayload;
+                    const msg = Object.entries(p).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
+                    res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            access_key: WEB3FORMS_KEY,
+                            subject: p._subject,
+                            from_name: p.name,
+                            message: msg
+                        })
+                    });
+                    data = await res.json();
+                    if (data && data.success === true) {
+                        quizState.resultSent = true;
+                        showSendStatus('ok', '<i class="fa-solid fa-circle-check ml-1"></i> تم إرسال نتيجتك وإجاباتك إلى الأستاذ بنجاح.');
+                        return;
+                    }
+                    reason = (data && data.message) || ('HTTP ' + res.status);
+                } else {
+                    res = await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(lastPayload)
+                    });
+                    data = await res.json();
+                    if (data && data.ok === true) {
+                        quizState.resultSent = true;
+                        showSendStatus('ok', '<i class="fa-solid fa-circle-check ml-1"></i> تم إرسال نتيجتك وإجاباتك إلى الأستاذ بنجاح.');
+                        return;
+                    }
+                    reason = (data && data.error) || 'unknown error';
+                }
+            } catch (e) {
+                reason = (e && e.message) ? e.message : String(e);
+            }
+            console.error('Send failed:', reason);
+            showSendStatus('error', '<i class="fa-solid fa-triangle-exclamation ml-1"></i> تعذّر إرسال النتيجة (لم يتم التأكيد). أعد المحاولة، أو أرسلها بالبريد.', true, true);
+        }
+
+        function renderUnitsBreakdown() {
+            const unitsMap = {};
+            quizState.userAnswers.forEach(item => {
+                const u = item.question.unit;
+                if (!unitsMap[u]) unitsMap[u] = { total: 0, correct: 0 };
+                unitsMap[u].total++;
+                if (item.isCorrect) unitsMap[u].correct++;
+            });
+
+            const container = document.getElementById('units-breakdown');
+            container.innerHTML = '';
+
+            Object.keys(unitsMap).forEach(unitName => {
+                const stat = unitsMap[unitName];
+                const pct = Math.round((stat.correct / stat.total) * 100);
+                const barColor = pct >= 80 ? 'bg-emeraldSoft-500' : (pct >= 50 ? 'bg-calmBlue-500' : 'bg-amber-500');
+
+                const div = document.createElement('div');
+                div.className = "space-y-1.5";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between text-sm font-bold">
+                        <span class="text-slate-700">${unitName}</span>
+                        <span class="text-slate-600">${stat.correct} من ${stat.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200/80 rounded-full overflow-hidden">
+                        <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${pct}%;"></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function filterReview(filterType) {
+            const allBtn = document.getElementById('rev-filter-all');
+            const wrongBtn = document.getElementById('rev-filter-wrong');
+
+            if (filterType === 'all') {
+                allBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-calmBlue-600 text-white";
+                wrongBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600";
+            } else {
+                wrongBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white";
+                allBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600";
+            }
+            renderDetailedReview(filterType);
+        }
+
+        function renderDetailedReview(filterType) {
+            const listContainer = document.getElementById('detailed-review-list');
+            listContainer.innerHTML = '';
+
+            const items = filterType === 'wrong'
+                ? quizState.userAnswers.filter(a => !a.isCorrect)
+                : quizState.userAnswers;
+
+            if (items.length === 0) {
+                listContainer.innerHTML = `<p class="text-center text-slate-500 py-6 text-sm font-bold">لا توجد إجابات خاطئة، عمل رائع!</p>`;
+                return;
+            }
+
+            items.forEach((item, index) => {
+                const q = item.question;
+                const correctOptObj = q.options.find(o => o.key === q.correct);
+                const userOptObj = q.options.find(o => o.key === item.selectedKey);
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border ${item.isCorrect ? 'border-emeraldSoft-200 bg-emeraldSoft-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-500">سؤال #${q.id} • ${q.topic}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${item.isCorrect ? 'bg-emeraldSoft-100 text-emeraldSoft-800' : 'bg-rose-100 text-rose-800'}">
+                            ${item.isCorrect ? 'صحيح ✓' : 'خطأ ✗'}
+                        </span>
+                    </div>
+                    <p class="font-bold text-slate-800 text-sm sm:text-base">${q.text}</p>
+                    <div class="flex flex-wrap gap-3 text-xs sm:text-sm pt-1">
+                        <span class="font-bold text-emeraldSoft-700 bg-emeraldSoft-50 px-2.5 py-1 rounded-lg border border-emeraldSoft-200">
+                            الإجابة الصحيحة (${q.correct}): ${correctOptObj ? correctOptObj.text : ''}
+                        </span>
+                        ${!item.isCorrect ? `
+                            <span class="font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">
+                                إجابتك (${item.selectedKey}): ${userOptObj ? userOptObj.text : 'لم تُجب'}
+                            </span>
+                        ` : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-600 bg-white/80 p-2.5 rounded-xl border border-slate-100 mt-1">
+                        <strong class="text-calmBlue-700">التلميح:</strong> ${q.hint}
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+
+            renderMath(listContainer);
+        }
+
+        // --- Retry & Navigation Functions ---
+        function startWrongReview() {
+            const wrongQuestions = quizState.userAnswers
+                .filter(a => !a.isCorrect)
+                .map(a => a.question);
+            if (wrongQuestions.length > 0) {
+                startQuiz(wrongQuestions);
+            }
+        }
+
+        function restartSameQuiz() {
+            startQuiz(quizState.questions);
+        }
+
+        function confirmReturnHome() {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = 'تأكيد الخروج';
+            document.getElementById('modal-body').textContent = 'هل أنت متأكد من رغبتك في إنهاء الجلسة الحالية والعودة إلى القائمة الرئيسية؟';
+            document.getElementById('modal-confirm-btn').textContent = 'نعم، العودة';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('modal-confirm-btn').onclick = () => {
+                closeModal();
+                returnHome();
+            };
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function returnHome() {
+            clearInterval(quizState.timerInterval);
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('home-btn').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // --- Keyboard Shortcuts Support (1-4, أ-د, Enter) ---
+        document.addEventListener('keydown', (e) => {
+            const quizVisible = !document.getElementById('quiz-screen').classList.contains('hidden');
+            const modalVisible = !document.getElementById('custom-modal').classList.contains('hidden');
+            
+            if (!quizVisible || modalVisible) return;
+
+            // Prevent triggering shortcuts if user is typing in an input
+            if (document.activeElement.tagName === 'INPUT') return;
+
+            const keyMap = {
+                '1': 'أ', 'أ': 'أ', 'a': 'أ', 'A': 'أ',
+                '2': 'ب', 'ب': 'ب', 'b': 'ب', 'B': 'ب',
+                '3': 'ج', 'ج': 'ج', 'c': 'ج', 'C': 'ج',
+                '4': 'د', 'د': 'د', 'd': 'د', 'D': 'د'
+            };
+
+            if (!quizState.answered && keyMap[e.key]) {
+                e.preventDefault();
+                handleAnswer(keyMap[e.key]);
+            } else if (quizState.answered && e.key === 'Enter') {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+
+        // Initial KaTeX check on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMath(document.body);
+        });
+    </script>
+</body>
+</html>
